@@ -1,3 +1,4 @@
+import 'package:dance_app/features/explorer/explore_screen.dart';
 import 'package:dance_app/features/home/home.dart';
 import 'package:dance_app/core/themes/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
       title: 'Compás',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const HomeScreen(),
+      // home: const HomeScreen(),
+      home: ExploreScreen(),
     );
   }
 }

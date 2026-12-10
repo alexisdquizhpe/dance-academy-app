@@ -1,0 +1,37 @@
+Scaffold
+  backgroundColor: AppColors.background
+  appBar: AppBar
+  │    title: Text "Catálogo de cursos"   (centerTitle: false, sin elevación)
+  │
+  body: CustomScrollView
+  │   └─ slivers (todos con Padding horizontal 20)
+  │
+  │   ├─ SliverToBoxAdapter → ScreenHeading (Column, start)
+  │   │    ├─ Text "{n} ESTILOS PARA MOVERTE"      (etiqueta, violeta)
+  │   │    ├─ Text "Explora"                        (titular)
+  │   │    └─ Text "Elige un estilo y encuentra…"   (cuerpo, muted)
+  │   │
+  │   ├─ SliverToBoxAdapter → SizedBox(height: 16)
+  │   │
+  │   ├─ SliverGrid
+  │   │    gridDelegate: 2 columnas, spacing 12, aspectRatio ≈ 1.0
+  │   │    └─ CourseCard  (uno por curso)
+  │   │         └─ Card (borde, radio 16, clipBehavior: antiAlias)
+  │   │              └─ InkWell (onTap → detalle del curso)
+  │   │                   └─ Column (start)
+  │   │                        ├─ Expanded → Image (fit: cover)
+  │   │                        └─ Padding (12)
+  │   │                             └─ Column (start)
+  │   │                                  ├─ Text nombre    (negrita, 1 línea)
+  │   │                                  └─ Text "Nivel · precio €" (muted, 1 línea)
+  │   │
+  │   ├─ SliverToBoxAdapter → SizedBox(height: 24)
+  │   │
+  │   └─ SliverToBoxAdapter → SectionHeader (Row, spaceBetween)
+  │        ├─ Text "Calendario"
+  │        └─ TextButton "Ver horarios" + Icon (arrow_forward)
+  │
+  │   (más contenido de calendario debajo, si el diseño lo tiene)
+  │   └─ SliverToBoxAdapter → SizedBox(height: 24)   ← aire al final
+  │
+  bottomNavigationBar: AppBottomNav (selectedIndex: 1)

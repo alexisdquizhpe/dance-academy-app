@@ -28,7 +28,7 @@ final class AppTheme {
       onInverseSurface: AppColors.white,
     );
 
-    final base = GoogleFonts.interTextTheme().apply(
+    final base = GoogleFonts.lexendDecaTextTheme().apply(
       bodyColor: AppColors.ink,
       displayColor: AppColors.ink,
     );
