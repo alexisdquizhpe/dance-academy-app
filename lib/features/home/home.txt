@@ -1,0 +1,108 @@
+Home
+    body: Column
+        - Appbar
+            - Icon
+            - Text (Compás)
+            - ClipCircuar
+                -Imagen
+        - Container
+            - Column
+                - Text (ESTA SEMANA EN Compás)
+                - Text (Hola, Sofia) | :userName
+                - Text (Un buen dia para moverte)
+
+            Container
+                - Stack
+                    0. Imagen
+                    1. Text (CURSO DESTACADO)
+                    2. Fila
+                        - Text (Salsa desde cero)
+                        - Button
+                            - Icon (arrow to right)
+            
+            - Fila
+                - Button
+                    - Icon (Calendar)
+                    - Text (Ver Horarios)
+
+                - Button
+                    - Icon (Explorer)
+                    - Text (Explorar Cursos)
+
+            - Container
+                -Column
+                    - Fila 
+                        - Text (Proximas clases)
+                        - Text (Ver mis clases ) + Icon (arrow to right)
+
+                    - Card
+                        - Fila
+                            - Imagen
+                            - Container
+                                - Text( Hip hop)
+                                - Text (Mié 9 dic · 18:30 · Estudio A)
+                                - Tag (Inscrita)
+
+                    - Container
+                        - Icon
+                        - Text (Ven con alguien)
+                        - Text (Clase de prueba gratis para tu invitado)
+
+            bottomNavigationBar: bottomNavigationBar
+                - Icon (inicio)
+                - Icon (explorar)
+                - Icon (Mis Clases)
+                - Icon (perfil)
+
+
+//
+
+Scaffold
+  backgroundColor: AppColors.background
+  body: SafeArea → SingleChildScrollView → Padding(horizontal: 20) → Column
+    ├─ HomeHeader (Row, spaceBetween)
+    │    ├─ Logo (Icon + Text "compás.")
+    │    └─ ClipOval → Image (avatar)
+    │
+    ├─ Greeting (Column, crossAxisAlignment: start)
+    │    ├─ Text "ESTA SEMANA EN COMPÁS"   (label, violeta)
+    │    ├─ Text "Hola, {userName}."       (headline)
+    │    └─ Text "Un buen día para moverte." (body, muted)
+    │
+    ├─ FeaturedCourseCard (ClipRRect r24, height ~220)
+    │    └─ Stack
+    │         ├─ Image (fit: cover)
+    │         ├─ DecoratedBox (gradiente oscuro, abajo)
+    │         ├─ Positioned(top-left) Chip "CURSO DESTACADO"
+    │         └─ Positioned(bottom) Row
+    │              ├─ Expanded(Text "Salsa desde cero")
+    │              └─ CircleButton (arrow_forward)
+    │
+    ├─ QuickActions (Row)
+    │    ├─ Expanded(TonalButton: calendar + "Ver horarios")
+    │    └─ Expanded(TonalButton: explore + "Explorar cursos")
+    │
+    ├─ SectionHeader (Row, spaceBetween)
+    │    ├─ Text "Próximas clases"
+    │    └─ TextButton "Ver mis clases" + arrow_forward
+    │
+    ├─ UpcomingClassCard (Card)
+    │    └─ Row
+    │         ├─ ClipRRect → Image (miniatura 48x48)
+    │         ├─ Expanded(Column)
+    │         │    ├─ Text "Hip hop"
+    │         │    └─ Text "Mié 9 dic · 18:30 · Estudio A"
+    │         └─ StatusTag "Inscrita" (verde)
+    │
+    └─ InviteBanner (DecoratedBox, color: inStudio, r16)
+         └─ Row
+              ├─ Icon (auto_awesome)
+              └─ Column
+                   ├─ Text "Ven con alguien"      (blanco, bold)
+                   └─ Text "Clase de prueba gratis para tu invitado" (blanco 70%)
+
+  bottomNavigationBar: NavigationBar
+    ├─ Inicio     (home)
+    ├─ Explorar   (explore)
+    ├─ Mis clases (calendar)
+    └─ Perfil     (person)
