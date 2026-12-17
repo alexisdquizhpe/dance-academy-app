@@ -1,11 +1,17 @@
 import 'package:dance_app/core/themes/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class InviteBanner extends StatelessWidget {
-  const InviteBanner({super.key, required this.title, required this.subtitle});
+class InfoBanner extends StatelessWidget {
+  const InfoBanner({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    this.lightTheme = true,
+  });
 
   final String title;
   final String subtitle;
+  final bool lightTheme;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +19,7 @@ class InviteBanner extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.inStudio,
+        color: lightTheme ? AppColors.lavender : AppColors.inStudio,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
@@ -21,7 +27,11 @@ class InviteBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Icon(Icons.auto_awesome, color: AppColors.lavender, size: 20),
+            Icon(
+              Icons.star_sharp,
+              color: lightTheme ? AppColors.violet : AppColors.lavender,
+              size: 20,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -30,7 +40,7 @@ class InviteBanner extends StatelessWidget {
                   Text(
                     title,
                     style: textTheme.titleSmall?.copyWith(
-                      color: AppColors.white,
+                      color: lightTheme ? AppColors.ink : AppColors.white,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -38,7 +48,9 @@ class InviteBanner extends StatelessWidget {
                   Text(
                     subtitle,
                     style: textTheme.bodySmall?.copyWith(
-                      color: AppColors.white.withValues(alpha: 0.7),
+                      color: lightTheme
+                          ? AppColors.muted
+                          : AppColors.white.withValues(alpha: 0.7),
                     ),
                   ),
                 ],

@@ -1,5 +1,4 @@
 import 'package:dance_app/core/themes/app_colors.dart';
-import 'package:dance_app/core/widgets/screen_heading.dart';
 import 'package:dance_app/core/widgets/widgets.dart';
 import 'package:dance_app/features/courses/domain/course.dart';
 import 'package:dance_app/features/courses/presentation/widgets/course_card.dart';

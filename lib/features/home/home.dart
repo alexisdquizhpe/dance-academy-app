@@ -1,9 +1,9 @@
 import 'package:dance_app/core/widgets/app_bottom_nav.dart';
+import 'package:dance_app/core/widgets/info_banner.dart';
 import 'package:dance_app/core/widgets/status_tag.dart';
 import 'package:dance_app/features/home/widgets/featured_course_card.dart';
 import 'package:dance_app/features/home/widgets/greeting_section.dart';
 import 'package:dance_app/features/home/widgets/home_header.dart';
-import 'package:dance_app/features/home/widgets/invite_banner.dart';
 import 'package:dance_app/features/home/widgets/quick_actions.dart';
 import 'package:dance_app/features/home/widgets/section_header.dart';
 import 'package:dance_app/features/home/widgets/upcoming_class_card.dart';
@@ -48,9 +48,11 @@ class HomeScreen extends StatelessWidget {
                 title: 'Hip hop',
               ),
               const SizedBox(height: 16),
-              const InviteBanner(
+              // falta editar icon
+              const InfoBanner(
                 title: 'Ven con alguien',
                 subtitle: 'Clase de prueba gratis para tu invitado',
+                lightTheme: false,
               ),
             ],
           ),
