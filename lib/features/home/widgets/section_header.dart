@@ -5,12 +5,12 @@ class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.title,
-    required this.actionLabel,
+    this.actionLabel,
     this.onActionTap,
   });
 
   final String title;
-  final String actionLabel;
+  final String? actionLabel;
   final VoidCallback? onActionTap;
 
   @override
@@ -31,15 +31,16 @@ class SectionHeader extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                actionLabel,
-                style: texttheme.labelMedium?.copyWith(
-                  color: AppColors.violet,
-                  fontWeight: FontWeight.w700,
+              if (actionLabel != null)
+                Text(
+                  actionLabel!,
+                  style: texttheme.labelMedium?.copyWith(
+                    color: AppColors.violet,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 4),
-              const Icon(Icons.arrow_forward, size: 14),
+              // const SizedBox(width: 4),
+              // const Icon(Icons.arrow_forward, size: 14),
             ],
           ),
         ),

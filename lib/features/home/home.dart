@@ -1,3 +1,4 @@
+import 'package:dance_app/app/router/app_routes.dart';
 import 'package:dance_app/core/widgets/app_bottom_nav.dart';
 import 'package:dance_app/core/widgets/info_banner.dart';
 import 'package:dance_app/core/widgets/status_tag.dart';
@@ -8,6 +9,7 @@ import 'package:dance_app/features/home/widgets/quick_actions.dart';
 import 'package:dance_app/features/home/widgets/section_header.dart';
 import 'package:dance_app/features/home/widgets/upcoming_class_card.dart';
 import 'package:dance_app/core/themes/app_colors.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -29,27 +31,30 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               GreetingSection(userName: userName),
               const SizedBox(height: 20),
-              const FeaturedCourseCard(
+              FeaturedCourseCard(
                 imageAsset: 'assets/images/salsa.png',
                 title: 'Salsa desde cero',
+                onTap: () => context.go(AppRoutes.explore),
               ),
               const SizedBox(height: 16),
-              const QuickActions(),
+              QuickActions(onExploreTap: () => context.go(AppRoutes.explore)),
               const SizedBox(height: 24),
-              const SectionHeader(
+              SectionHeader(
                 title: 'Proximas clases',
                 actionLabel: 'Ver mis clases',
+                onActionTap: () => context.go(AppRoutes.myClasses),
               ),
               const SizedBox(height: 8),
               const UpcomingClassCard(
                 imageAsset: 'assets/images/hiphop.png',
+                title: 'Hip hop',
                 schedule: 'Mié 9 dic · 18:30 · Estudio A',
                 status: StatusTag.success('Inscrita'),
-                title: 'Hip hop',
               ),
               const SizedBox(height: 16),
               // falta editar icon
               const InfoBanner(
+                icon: Icons.star_sharp,
                 title: 'Ven con alguien',
                 subtitle: 'Clase de prueba gratis para tu invitado',
                 lightTheme: false,
@@ -58,7 +63,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: AppBottomNav(onSelected: (_) {}, selectedIndex: 0),
     );
   }
 }

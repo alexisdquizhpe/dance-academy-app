@@ -58,7 +58,6 @@ class ExploreScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: AppBottomNav(selectedIndex: 1, onSelected: (_) {}),
     );
   }
 }

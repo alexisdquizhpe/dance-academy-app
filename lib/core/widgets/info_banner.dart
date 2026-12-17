@@ -6,12 +6,14 @@ class InfoBanner extends StatelessWidget {
     super.key,
     required this.title,
     required this.subtitle,
+    required this.icon,
     this.lightTheme = true,
   });
 
   final String title;
   final String subtitle;
   final bool lightTheme;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class InfoBanner extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Icon(
-              Icons.star_sharp,
+              icon,
               color: lightTheme ? AppColors.violet : AppColors.lavender,
               size: 20,
             ),

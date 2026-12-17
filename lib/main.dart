@@ -1,7 +1,5 @@
-import 'package:dance_app/features/explorer/explore_screen.dart';
-import 'package:dance_app/features/home/home.dart';
+import 'package:dance_app/app/router/app_router.dart';
 import 'package:dance_app/core/themes/app_theme.dart';
-import 'package:dance_app/features/my_classes/presentation/my_classes_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -14,13 +12,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Compás',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const HomeScreen(),
-      // home: ExploreScreen(),
-      // home: MyClassesScreen(),
+      routerConfig: appRouter,
     );
   }
 }
