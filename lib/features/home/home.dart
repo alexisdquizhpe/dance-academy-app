@@ -1,15 +1,12 @@
 import 'package:dance_app/app/router/app_routes.dart';
 import 'package:dance_app/core/utils/date_formatters.dart';
-import 'package:dance_app/core/widgets/app_bottom_nav.dart';
 import 'package:dance_app/core/widgets/info_banner.dart';
 import 'package:dance_app/core/widgets/screen_heading.dart';
-import 'package:dance_app/core/widgets/status_tag.dart';
 import 'package:dance_app/features/home/domain/data/mock_home_repository.dart';
-import 'package:dance_app/features/home/domain/entities/home_data.dart';
+import 'package:dance_app/features/home/domain/data/home_data.dart';
 import 'package:dance_app/features/home/domain/state/home_cubit.dart';
 import 'package:dance_app/features/home/domain/state/home_state.dart';
 import 'package:dance_app/features/home/widgets/featured_course_card.dart';
-import 'package:dance_app/features/home/widgets/greeting_section.dart';
 import 'package:dance_app/features/home/widgets/home_header.dart';
 import 'package:dance_app/features/home/widgets/quick_actions.dart';
 import 'package:dance_app/features/home/widgets/section_header.dart';

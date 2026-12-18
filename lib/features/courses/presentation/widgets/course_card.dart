@@ -1,6 +1,6 @@
 import 'package:dance_app/core/themes/app_colors.dart';
 import 'package:dance_app/core/widgets/widgets.dart';
-import 'package:dance_app/features/courses/domain/course.dart';
+import 'package:dance_app/features/courses/domain/entities/course.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CourseCard extends StatelessWidget {

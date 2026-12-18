@@ -1,4 +1,4 @@
-import '../entities/home_data.dart';
+import '../data/home_data.dart';
 
 abstract interface class HomeRepository {
   Future<HomeData> load();

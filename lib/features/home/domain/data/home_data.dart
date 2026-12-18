@@ -1,4 +1,4 @@
-import 'package:dance_app/features/courses/domain/course.dart';
+import 'package:dance_app/features/courses/domain/entities/course.dart';
 import 'package:dance_app/features/my_classes/domain/session.dart';
 
 import '../../../auth/domain/entities/user_profile.dart';
@@ -26,6 +26,7 @@ class HomeData {
       avatarAsset: 'assets/images/avatar.jpg',
     ),
     featuredCourse: const Course(
+      id: '0',
       name: 'Curso',
       level: 'Nivel',
       price: 0,

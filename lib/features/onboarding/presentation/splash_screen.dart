@@ -8,7 +8,7 @@ class SplashScreen extends StatefulWidget {
     super.key,
     required this.onResolved,
     this.hasSession,
-    this.minDuration = const Duration(milliseconds: 1500),
+    this.minDuration = const Duration(milliseconds: 5000),
   });
 
   /// Se llama cuando termina la espera, con el resultado de [hasSession].

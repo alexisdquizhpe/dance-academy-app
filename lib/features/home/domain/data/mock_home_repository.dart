@@ -1,6 +1,6 @@
 import 'package:dance_app/features/auth/domain/entities/user_profile.dart';
-import 'package:dance_app/features/courses/domain/course.dart';
-import 'package:dance_app/features/home/domain/entities/home_data.dart';
+import 'package:dance_app/features/explorer/data/mock_courses.dart';
+import 'package:dance_app/features/home/domain/data/home_data.dart';
 import 'package:dance_app/features/home/domain/repositories/home_repository.dart';
 import 'package:dance_app/features/my_classes/domain/session.dart';
 
