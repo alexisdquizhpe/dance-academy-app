@@ -1,8 +1,8 @@
 import 'package:dance_app/features/auth/domain/entities/user_profile.dart';
-import 'package:dance_app/features/explorer/data/mock_courses.dart';
-import 'package:dance_app/features/home/domain/data/home_data.dart';
+import 'package:dance_app/features/courses/data/mock_courses.dart';
+import 'package:dance_app/features/home/domain/entities/home_data.dart';
 import 'package:dance_app/features/home/domain/repositories/home_repository.dart';
-import 'package:dance_app/features/my_classes/domain/session.dart';
+import 'package:dance_app/features/my_classes/domain/entity/session.dart';
 
 class MockHomeRepository implements HomeRepository {
   const MockHomeRepository({this.shouldFail = false});

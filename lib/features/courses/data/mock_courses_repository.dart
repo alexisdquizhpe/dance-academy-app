@@ -1,10 +1,10 @@
 import 'package:dance_app/features/courses/domain/entities/course.dart';
-import 'package:dance_app/features/courses/domain/repository/course_repository.dart';
+import 'package:dance_app/features/courses/domain/repositories/course_repository.dart';
 
 import 'mock_courses.dart';
 
-class MockCourseRepository implements CourseRepository {
-  const MockCourseRepository({this.shouldFail = false});
+class MockCoursesRepository implements CourseRepository {
+  const MockCoursesRepository({this.shouldFail = false});
 
   /// Ponlo en true para probar la vista de error.
   final bool shouldFail;

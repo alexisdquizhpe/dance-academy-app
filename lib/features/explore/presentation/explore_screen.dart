@@ -2,12 +2,10 @@ import 'package:dance_app/core/themes/app_colors.dart';
 import 'package:dance_app/core/widgets/error_view.dart';
 import 'package:dance_app/core/widgets/widgets.dart';
 import 'package:dance_app/features/courses/domain/entities/course.dart';
-import 'package:dance_app/features/courses/domain/repository/course_repository.dart';
+import 'package:dance_app/features/courses/domain/repositories/course_repository.dart';
 import 'package:dance_app/features/courses/presentation/widgets/course_card.dart';
-import 'package:dance_app/features/explorer/data/mock_courses.dart';
-import 'package:dance_app/features/explorer/domain/state/explore_cubit.dart';
-import 'package:dance_app/features/explorer/domain/state/explore_state.dart';
-import 'package:dance_app/features/home/widgets/section_header.dart';
+import 'package:dance_app/features/explore/presentation/state/explore_cubit.dart';
+import 'package:dance_app/features/explore/presentation/state/explore_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -29,7 +27,6 @@ class ExploreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return BlocProvider(
       create: (context) =>
           ExploreCubit(context.read<CourseRepository>())..load(),

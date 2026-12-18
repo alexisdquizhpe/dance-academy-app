@@ -1,5 +1,5 @@
 import 'package:dance_app/features/courses/domain/entities/course.dart';
-import 'package:dance_app/features/my_classes/domain/session.dart';
+import 'package:dance_app/features/my_classes/domain/entity/session.dart';
 
 import '../../../auth/domain/entities/user_profile.dart';
 

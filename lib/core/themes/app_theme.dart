@@ -53,27 +53,6 @@ final class AppTheme {
           fontWeight: FontWeight.w600,
         ),
       ),
-      // cardTheme: CardThemeData(
-      //   color: AppColors.white,
-      //   elevation: 0,
-      //   shape: RoundedRectangleBorder(
-      //     borderRadius: BorderRadius.circular(14),
-      //     side: const BorderSide(color: AppColors.border),
-      //   ),
-      // ),
-      // filledButtonTheme: FilledButtonThemeData(
-      //   style: FilledButton.styleFrom(
-      //     minimumSize: const Size.fromHeight(52),
-      //     shape: RoundedRectangleBorder(
-      //       borderRadius: BorderRadius.circular(16),
-      //     ),
-      //     textStyle: const TextStyle(fontWeight: FontWeight.w700),
-      //   ),
-      // ),
-      // navigationBarTheme: const NavigationBarThemeData(
-      //   backgroundColor: AppColors.white,
-      //   indicatorColor: AppColors.lavender,
-      // ),
     );
   }
 }

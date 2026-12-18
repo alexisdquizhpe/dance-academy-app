@@ -1,9 +1,9 @@
 import 'package:dance_app/app/router/app_routes.dart';
 import 'package:dance_app/app/router/main_shell.dart';
-import 'package:dance_app/core/widgets/placeholder_scrren.dart';
+import 'package:dance_app/core/widgets/placeholder_screen.dart';
 import 'package:dance_app/features/auth/presentation/login_screen.dart';
-import 'package:dance_app/features/explorer/explore_screen.dart';
-import 'package:dance_app/features/home/home.dart';
+import 'package:dance_app/features/explore/presentation/explore_screen.dart';
+import 'package:dance_app/features/home/presentation/home_screen.dart';
 import 'package:dance_app/features/my_classes/presentation/my_classes_screen.dart';
 import 'package:dance_app/features/onboarding/presentation/splash_screen.dart';
 import 'package:dance_app/features/onboarding/presentation/welcome_screen.dart';
@@ -27,13 +27,8 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: AppRoutes.login,
-      builder: (context, state) => LoginScreen(
-        onLoggedIn: (value) => context.go(AppRoutes.home),
-        // onSubmit: (email, password) async {
-        //   // luego: llamar al backend
-        //   if (context.mounted) context.go(AppRoutes.home);
-        // },
-      ),
+      builder: (context, state) =>
+          LoginScreen(onLoggedIn: (value) => context.go(AppRoutes.home)),
     ),
 
     StatefulShellRoute.indexedStack(

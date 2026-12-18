@@ -1,4 +1,4 @@
-import '../data/home_data.dart';
+import '../../domain/entities/home_data.dart';
 
 sealed class HomeState {
   const HomeState();

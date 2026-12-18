@@ -1,5 +1,5 @@
-import 'package:dance_app/features/courses/domain/repository/course_repository.dart';
-import 'package:dance_app/features/explorer/domain/state/explore_state.dart';
+import 'package:dance_app/features/courses/domain/repositories/course_repository.dart';
+import 'package:dance_app/features/explore/presentation/state/explore_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ExploreCubit extends Cubit<ExploreState> {
