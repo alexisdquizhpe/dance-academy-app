@@ -1,7 +1,6 @@
 import 'package:dance_app/app/router/app_routes.dart';
 import 'package:dance_app/core/utils/date_formatters.dart';
-import 'package:dance_app/core/widgets/info_banner.dart';
-import 'package:dance_app/core/widgets/screen_heading.dart';
+import 'package:dance_app/core/widgets/widgets.dart';
 import 'package:dance_app/features/home/data/mock_home_repository.dart';
 import 'package:dance_app/features/home/domain/entities/home_data.dart';
 import 'package:dance_app/features/home/presentation/state/home_cubit.dart';
@@ -9,14 +8,13 @@ import 'package:dance_app/features/home/presentation/state/home_state.dart';
 import 'package:dance_app/features/home/presentation/widgets/featured_course_card.dart';
 import 'package:dance_app/features/home/presentation/widgets/home_header.dart';
 import 'package:dance_app/features/home/presentation/widgets/quick_actions.dart';
-import 'package:dance_app/core/widgets/section_header.dart';
-import 'package:dance_app/core/widgets/upcoming_class_card.dart';
 import 'package:dance_app/core/themes/app_colors.dart';
 import 'package:dance_app/features/my_classes/presentation/widgets/session_status_x.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:dance_app/core/widgets/error_view.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -48,7 +46,7 @@ class _HomeView extends StatelessWidget {
               data: data,
               isLoading: false,
             ),
-            HomeError(:final message) => _HomeErrorView(
+            HomeError(:final message) => ErrorView(
               message: message,
               onRetry: () => context.read<HomeCubit>().load(),
             ),
@@ -77,8 +75,8 @@ class _HomeContent extends StatelessWidget {
             HomeHeader(avatarAsset: data.user.avatarAsset),
             const SizedBox(height: 20),
             ScreenHeading(
-              label: 'ESTA SEMANA EN COMPAS',
-              subtitle: 'Un buen dia para moverte.',
+              label: 'ESTA SEMANA EN COMPÁS',
+              subtitle: 'Un buen día para moverte.',
               title: 'Hola ${data.user.name}',
             ),
             const SizedBox(height: 20),
@@ -98,7 +96,7 @@ class _HomeContent extends StatelessWidget {
             const SizedBox(height: 24),
             Skeleton.ignore(
               child: SectionHeader(
-                title: 'Proximas clases',
+                title: 'Próximas clases',
                 actionLabel: 'Ver mis clases',
                 onActionTap: () => context.go(AppRoutes.myClasses),
               ),
@@ -127,42 +125,6 @@ class _HomeContent extends StatelessWidget {
                 lightTheme: false,
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HomeErrorView extends StatelessWidget {
-  const _HomeErrorView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.wifi_off_rounded,
-              size: 40,
-              color: AppColors.muted,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(onPressed: onRetry, child: const Text('Reintentar')),
           ],
         ),
       ),

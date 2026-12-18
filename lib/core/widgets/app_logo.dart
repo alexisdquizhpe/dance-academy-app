@@ -35,7 +35,7 @@ class AppLogo extends StatelessWidget {
         ),
         SizedBox(width: size * 0.22),
         Text(
-          'compas',
+          'compás',
           style: textTheme.titleLarge?.copyWith(
             fontSize: size * 0.62,
             fontWeight: FontWeight.w800,

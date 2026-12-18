@@ -104,7 +104,7 @@ class _LoginViewState extends State<_LoginView> {
             leading: AppBackButton(
               onPressed: () => context.canPop()
                   ? context.pop()
-                  : context.go(AppRoutes.welcome),
+                  : context.push(AppRoutes.welcome),
             ),
             title: Text(
               'Cuenta Compás',

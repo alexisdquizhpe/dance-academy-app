@@ -39,8 +39,9 @@ class SectionHeader extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              // const SizedBox(width: 4),
-              // const Icon(Icons.arrow_forward, size: 14),
+              const SizedBox(width: 4),
+              if (actionLabel != null)
+                const Icon(Icons.arrow_forward, size: 14),
             ],
           ),
         ),

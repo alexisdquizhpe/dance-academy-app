@@ -19,7 +19,7 @@ class MyClassesScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        title: Text('Area de estudiante', style: textTheme.titleSmall),
+        title: Text('Área de estudiante', style: textTheme.titleSmall),
       ),
       body: SingleChildScrollView(
         child: Padding(
