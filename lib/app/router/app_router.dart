@@ -28,10 +28,11 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.login,
       builder: (context, state) => LoginScreen(
-        onSubmit: (email, password) async {
-          // luego: llamar al backend
-          if (context.mounted) context.go(AppRoutes.home);
-        },
+        onLoggedIn: (value) => context.go(AppRoutes.home),
+        // onSubmit: (email, password) async {
+        //   // luego: llamar al backend
+        //   if (context.mounted) context.go(AppRoutes.home);
+        // },
       ),
     ),
 

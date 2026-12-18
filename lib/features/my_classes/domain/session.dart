@@ -1,5 +1,8 @@
+enum SessionStatus { enrolled, full, available }
+
 class Session {
   const Session({
+    required this.id,
     required this.courseName,
     required this.imageAsset,
     required this.startsAt,
@@ -7,11 +10,10 @@ class Session {
     required this.status,
   });
 
+  final String id;
   final String courseName;
   final String imageAsset;
   final DateTime startsAt;
   final String studio;
-  final StatusSession status;
+  final SessionStatus status;
 }
-
-enum StatusSession { enrolled, full, available }
