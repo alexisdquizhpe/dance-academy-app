@@ -1,5 +1,5 @@
 import 'package:dance_app/app/router/app_routes.dart';
-import 'package:dance_app/core/themes/theme.dart';
+import 'package:dance_app/core/themes/app_colors.dart';
 import 'package:dance_app/core/utils/date_formatters.dart';
 import 'package:dance_app/core/widgets/widgets.dart';
 import 'package:dance_app/features/courses/domain/entities/course_detail.dart';
@@ -298,8 +298,10 @@ class _EnrollBar extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
-                  // TODO: conectar con la inscripción (EnrollmentRepository).
-                  onPressed: canEnroll ? () {} : null,
+                  onPressed: canEnroll
+                      ? () =>
+                            context.push(AppRoutes.enrollment(detail.course.id))
+                      : null,
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

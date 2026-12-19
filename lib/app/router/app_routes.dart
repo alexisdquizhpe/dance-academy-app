@@ -15,4 +15,11 @@ final class AppRoutes {
 
   /// Ruta completa del detalle: /explore/course/salsa
   static String courseDetail(String id) => '$explore/course/$id';
+
+  /// Segmento relativo a [courseDetail]: /explore/course/:id/enroll
+  static const enrollmentSegment = 'enroll';
+
+  /// Ruta completa de la revisión de inscripción: /explore/course/salsa/enroll
+  static String enrollment(String courseId) =>
+      '${courseDetail(courseId)}/$enrollmentSegment';
 }
