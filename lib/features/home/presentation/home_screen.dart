@@ -14,7 +14,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:dance_app/core/widgets/error_view.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -84,7 +83,9 @@ class _HomeContent extends StatelessWidget {
               child: FeaturedCourseCard(
                 imageAsset: 'assets/images/salsa.png',
                 title: 'Salsa desde cero',
-                onTap: () => context.go(AppRoutes.explore),
+                onTap: () => context.push(
+                  AppRoutes.courseDetail(data.featuredCourse.id),
+                ),
               ),
             ),
             const SizedBox(height: 16),

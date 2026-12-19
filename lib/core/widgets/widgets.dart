@@ -3,6 +3,7 @@ export 'app_bottom_nav.dart';
 export 'app_image.dart';
 export 'app_logo.dart';
 export 'app_text_field.dart';
+export 'error_view.dart';
 export 'info_banner.dart';
 export 'placeholder_screen.dart';
 export 'screen_heading.dart';

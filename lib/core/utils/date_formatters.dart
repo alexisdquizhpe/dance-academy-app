@@ -14,12 +14,17 @@ const _months = [
   'dic',
 ];
 
-/// "Mié 9 dic · 18:30 · Estudio A".
+/// "Lun 7 dic · 18:00".
 /// Versión manual; cuando agregues `intl` se reemplaza por DateFormat('es').
+String formatShortSchedule(DateTime date) {
+  final hour = date.hour.toString().padLeft(2, '0');
+  final minute = date.minute.toString().padLeft(2, '0');
+  final weekday = _weekdays[date.weekday - 1];
+  final month = _months[date.month - 1];
+  return '$weekday ${date.day} $month · $hour:$minute';
+}
+
+/// "Mié 9 dic · 18:30 · Estudio A".
 String formatSessionSchedule(DateTime startsAt, String studio) {
-  final hour = startsAt.hour.toString().padLeft(2, '0');
-  final minute = startsAt.minute.toString().padLeft(2, '0');
-  final weekday = _weekdays[startsAt.weekday - 1];
-  final month = _months[startsAt.month - 1];
-  return '$weekday ${startsAt.day} $month · $hour:$minute · $studio';
+  return '${formatShortSchedule(startsAt)} · $studio';
 }

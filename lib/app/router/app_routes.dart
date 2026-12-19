@@ -9,4 +9,10 @@ final class AppRoutes {
   static const explore = '/explore';
   static const myClasses = '/my-classes';
   static const profile = '/profile';
+
+  /// Segmento relativo a [explore]: /explore/course/:id
+  static const courseDetailSegment = 'course/:id';
+
+  /// Ruta completa del detalle: /explore/course/salsa
+  static String courseDetail(String id) => '$explore/course/$id';
 }

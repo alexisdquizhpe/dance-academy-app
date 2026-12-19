@@ -1,8 +1,4 @@
 import 'package:dance_app/core/themes/theme.dart';
-import 'package:dance_app/core/widgets/info_banner.dart';
-import 'package:dance_app/core/widgets/status_tag.dart';
-import 'package:dance_app/core/widgets/section_header.dart';
-import 'package:dance_app/core/widgets/upcoming_class_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dance_app/core/widgets/widgets.dart';
 

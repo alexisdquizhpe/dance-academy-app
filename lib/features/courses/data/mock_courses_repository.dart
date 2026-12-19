@@ -1,4 +1,6 @@
+import 'package:dance_app/features/courses/data/mock_course_details.dart';
 import 'package:dance_app/features/courses/domain/entities/course.dart';
+import 'package:dance_app/features/courses/domain/entities/course_detail.dart';
 import 'package:dance_app/features/courses/domain/repositories/course_repository.dart';
 
 import 'mock_courses.dart';
@@ -21,10 +23,10 @@ class MockCoursesRepository implements CourseRepository {
   }
 
   @override
-  Future<Course> getCourseById(String id) async {
+  Future<CourseDetail> getCourseById(String id) async {
     await _simulateNetwork();
-    return mockCourses.firstWhere(
-      (course) => course.id == id,
+    return mockCourseDetails.firstWhere(
+      (detail) => detail.course.id == id,
       orElse: () => throw Exception('Curso no encontrado: $id'),
     );
   }
